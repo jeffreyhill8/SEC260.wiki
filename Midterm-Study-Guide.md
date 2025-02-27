@@ -13,8 +13,8 @@ Practice these steps to prepare for midterm
 - systemctl status httpd
 
 ## Install lynx browser
-- yum install epel-release
-- yum install lynx
+1. yum install epel-release
+2. yum install lynx
 
 ## Test Page
 - curl "http://[WEBSRV_IP]" | grep "Test Page"
@@ -35,35 +35,35 @@ Practice these steps to prepare for midterm
 >     </html>
 
 ## Change HTTP port (DO NOT DO UNLESS ASKED)
-- vi /etc/httpd/conf/httpd.conf
-- systemctl start httpd
-- systemctl restart httpd
-- firewall-cmd --add-port=80/tcp --permanent
-- firewall-cmd --reload
+1. vi /etc/httpd/conf/httpd.conf
+2. systemctl start httpd
+3. systemctl restart httpd
+4. firewall-cmd --add-port=80/tcp --permanent
+5. firewall-cmd --reload
 
 ## CA setup
-- mkdir -p /root/ca
-- cd /root/ca
-- openssl genrsa -out ca.key 2048
-- openssl req -new -x509 -key ca.key -out cacert.pem
+1. mkdir -p /root/ca
+2. cd /root/ca
+3. openssl genrsa -out ca.key 2048
+4. openssl req -new -x509 -key ca.key -out cacert.pem
 
 ## Web server
-- cd root
-- openssl genrsa -out websrv.key 2048
-- openssl req -new -key websrv.key -out websrv.csr
-- scp websrv.csr root@[CA_IP]:/root/ca/
+1. cd root
+2. openssl genrsa -out websrv.key 2048
+3. openssl req -new -key websrv.key -out websrv.csr
+4. scp websrv.csr root@[CA_IP]:/root/ca/
 
 ## CA
-- openssl x509 -req -in websrv.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out websrv.crt
-- scp websrv.crt root@[WEBSRV_IP]:/root/
+1. openssl x509 -req -in websrv.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out websrv.crt
+2. scp websrv.crt root@[WEBSRV_IP]:/root/
 
 ## Web HTTPS
-- dnf install mod_ssl
-- cp websrv.crt /etc/pki/tls/certs
-- cp websrv.key /etc/pki/tls/private/
-- vi /etc/httpd/conf.d/ssl.conf
+1. dnf install mod_ssl
+2. cp websrv.crt /etc/pki/tls/certs
+3. cp websrv.key /etc/pki/tls/private/
+4. vi /etc/httpd/conf.d/ssl.conf
 - SSLCertificateFile /etc/pki/tls/certs/websrv.crt
 - SSLCertificateKeyFile /etc/pki/tls/private/websrv.key
-- firewall-cmd --permanent --add-service=https
-- firewall-cmd --reload
-- systemctl restart httpd
+5. firewall-cmd --permanent --add-service=https
+6. firewall-cmd --reload
+7. systemctl restart httpd
